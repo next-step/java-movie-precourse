@@ -1,7 +1,6 @@
 package com.example.precourse.Movie;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class Movie {
 
