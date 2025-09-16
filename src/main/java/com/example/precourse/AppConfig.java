@@ -1,5 +1,9 @@
 package com.example.precourse;
 
+import com.example.precourse.Movie.MemoryMovieRepository;
+import com.example.precourse.Movie.MovieRepository;
+import com.example.precourse.Movie.MovieService;
+import com.example.precourse.Movie.MovieServiceImpl;
 import com.example.precourse.User.MemoryUserRepository;
 import com.example.precourse.User.UserRepository;
 import com.example.precourse.User.UserService;
@@ -13,5 +17,13 @@ public class AppConfig {
 
     public UserRepository userRepository() {
         return new MemoryUserRepository();
+    }
+
+    public MovieService movieService() {
+        return new MovieServiceImpl(movieRepository());
+    }
+
+    public MovieRepository movieRepository() {
+        return new MemoryMovieRepository();
     }
 }
