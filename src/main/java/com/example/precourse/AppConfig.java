@@ -4,6 +4,8 @@ import com.example.precourse.Movie.MemoryMovieRepository;
 import com.example.precourse.Movie.MovieRepository;
 import com.example.precourse.Movie.MovieService;
 import com.example.precourse.Movie.MovieServiceImpl;
+import com.example.precourse.Reservation.ReservationService;
+import com.example.precourse.Reservation.ReservationServiceImpl;
 import com.example.precourse.Schedule.MemoryScheduleRepository;
 import com.example.precourse.Schedule.ScheduleRepository;
 import com.example.precourse.Schedule.ScheduleService;
@@ -46,4 +48,6 @@ public class AppConfig {
     public ScheduleService scheduleService() { return new ScheduleServiceImpl(scheduleRepository()); }
 
     public ScheduleRepository scheduleRepository() { return new MemoryScheduleRepository(); }
+
+    public ReservationService reservationService() { return new ReservationServiceImpl(); }
 }

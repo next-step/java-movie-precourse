@@ -15,7 +15,7 @@ public class Schedule {
     private LocalTime endTime;
     private Seat[][] seats;
 
-    public Schedule(Movie movie, Theater theater, LocalTime startTime, LocalTime endTime, Seat[][] seats) {
+    public Schedule(Movie movie, Theater theater, LocalTime startTime, LocalTime endTime) {
         this.movie = movie;
         this.theater = theater;
         this.startTime = startTime;
