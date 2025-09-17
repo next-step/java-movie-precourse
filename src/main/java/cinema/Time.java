@@ -20,10 +20,10 @@ public class Time {
             int mm = Integer.parseInt(hhMm[1]);
 
             if (hh < 0 || 24 <= hh || mm < 0 || 59 <= mm) {
-                throw new IllegalArgumentException("[ERROR] 시간은 00:00~23:59 형식입니다.");
+                throw new IllegalArgumentException("[ERROR] 시간은 00:00~23:59 형식입니다!");
             }
         } catch (Exception e) {
-            throw new IllegalArgumentException("[ERROR] 올바르지 않은 시간 입력입니다.");
+            throw new IllegalArgumentException("[ERROR] 올바르지 않은 시간 입력입니다!");
         }
     }
 
