@@ -4,6 +4,10 @@ import com.example.precourse.Movie.MemoryMovieRepository;
 import com.example.precourse.Movie.MovieRepository;
 import com.example.precourse.Movie.MovieService;
 import com.example.precourse.Movie.MovieServiceImpl;
+import com.example.precourse.Theater.MemoryTheaterRepository;
+import com.example.precourse.Theater.TheaterRepository;
+import com.example.precourse.Theater.TheaterService;
+import com.example.precourse.Theater.TheaterServiceImpl;
 import com.example.precourse.User.MemoryUserRepository;
 import com.example.precourse.User.UserRepository;
 import com.example.precourse.User.UserService;
@@ -25,5 +29,13 @@ public class AppConfig {
 
     public MovieRepository movieRepository() {
         return new MemoryMovieRepository();
+    }
+
+    public TheaterService theaterService() {
+        return new TheaterServiceImpl(theaterRepository());
+    }
+
+    public TheaterRepository theaterRepository() {
+        return new MemoryTheaterRepository();
     }
 }
