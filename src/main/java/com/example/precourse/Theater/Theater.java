@@ -4,14 +4,14 @@ import java.time.LocalTime;
 
 public class Theater {
 
-    int theaterId;
+    Long theaterId;
     String name;
     int row;
     int col;
     LocalTime openTime;
     LocalTime closeTime;
 
-    public Theater(int theaterId, String name, int row, int col, LocalTime openTime, LocalTime closeTime) {
+    public Theater(Long theaterId, String name, int row, int col, LocalTime openTime, LocalTime closeTime) {
         this.theaterId = theaterId;
         this.name = name;
         this.row = row;
@@ -20,11 +20,11 @@ public class Theater {
         this.closeTime = closeTime;
     }
 
-    public int getTheaterId() {
+    public Long getTheaterId() {
         return theaterId;
     }
 
-    public void setTheaterId(int theaterId) {
+    public void setTheaterId(Long theaterId) {
         this.theaterId = theaterId;
     }
 
