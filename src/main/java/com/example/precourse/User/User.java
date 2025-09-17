@@ -3,9 +3,10 @@ package com.example.precourse.User;
 import java.util.ArrayList;
 
 public class User {
-    Long userId;
-    String name;
-//    List<Reservation> reservationList;
+
+    private Long userId;
+    private String name;
+//    private List<Reservation> reservationList;
 
     public User(Long userId, String name) {
         this.userId = userId;

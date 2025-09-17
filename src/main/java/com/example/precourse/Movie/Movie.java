@@ -4,10 +4,10 @@ import java.time.LocalDate;
 
 public class Movie {
 
-    Long movieId;
-    String title;
-    LocalDate startDay;
-    LocalDate endDay;
+    private Long movieId;
+    private String title;
+    private LocalDate startDay;
+    private LocalDate endDay;
 
     public Movie(Long movieId, String title, LocalDate startDay, LocalDate endDay) {
         this.movieId = movieId;
