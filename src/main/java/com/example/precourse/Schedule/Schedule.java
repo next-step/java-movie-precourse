@@ -5,17 +5,18 @@ import com.example.precourse.Seat.Grade;
 import com.example.precourse.Seat.Seat;
 import com.example.precourse.Theater.Theater;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class Schedule {
 
     private Movie movie;
     private Theater theater;
-    private LocalTime startTime;
-    private LocalTime endTime;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
     private Seat[][] seats;
 
-    public Schedule(Movie movie, Theater theater, LocalTime startTime, LocalTime endTime) {
+    public Schedule(Movie movie, Theater theater, LocalDateTime startTime, LocalDateTime endTime) {
         this.movie = movie;
         this.theater = theater;
         this.startTime = startTime;
@@ -63,19 +64,19 @@ public class Schedule {
         this.theater = theater;
     }
 
-    public LocalTime getStartTime() {
+    public LocalDateTime getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(LocalTime startTime) {
+    public void setStartTime(LocalDateTime startTime) {
         this.startTime = startTime;
     }
 
-    public LocalTime getEndTime() {
+    public LocalDateTime getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(LocalTime endTime) {
+    public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
     }
 
