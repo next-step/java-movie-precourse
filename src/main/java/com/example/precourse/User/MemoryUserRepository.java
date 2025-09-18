@@ -1,5 +1,8 @@
 package com.example.precourse.User;
 
+import com.example.precourse.Reservation.Reservation;
+
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -15,5 +18,10 @@ public class MemoryUserRepository implements UserRepository{
     @Override
     public User findById(Long userId) {
         return userStore.get(userId);
+    }
+
+    @Override
+    public List<Reservation> getReservationList(Long userId) {
+        return userStore.get(userId).getReservationList();
     }
 }

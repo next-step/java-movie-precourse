@@ -12,6 +12,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -36,8 +37,8 @@ class ReservationServiceImplTest {
         LocalTime closeTime = LocalTime.parse("23:00:00");
         Theater theater = new Theater(1L, "1관", 6, 10, openTime, closeTime);
 
-        LocalTime movieStartTime = LocalTime.parse("11:00:00");
-        LocalTime movieEndTime = LocalTime.parse("13:00:00");
+        LocalDateTime movieStartTime = LocalDateTime.parse("2025-08-22T11:00:00");
+        LocalDateTime movieEndTime = LocalDateTime.parse("2025-08-22T13:00:00");
         schedule = new Schedule(movie, theater, movieStartTime, movieEndTime);
     }
 
@@ -58,14 +59,26 @@ class ReservationServiceImplTest {
     }
 
     @Test
-    @DisplayName("이미 예매된 좌석을 예약할 경우 예외 발생")
-    void reservedSeat() {
+    @DisplayName("이미 예매한 영화와 겹치는 시간의 영화를 예매할 때 예외 발생")
+    void overlapTime() {
         //given
+        LocalDate startDay = LocalDate.parse("2025-08-22");
+        LocalDate endDay = LocalDate.parse("2025-10-20");
+        Movie movie2 = new Movie(2L, "어쩔 수 없다", startDay, endDay);
+
+        LocalTime openTime = LocalTime.parse("10:00:00");
+        LocalTime closeTime = LocalTime.parse("23:00:00");
+        Theater theater2 = new Theater(2L, "2관", 6, 10, openTime, closeTime);
+
+        LocalDateTime movieStartTime = LocalDateTime.parse("2025-08-22T12:30:00");
+        LocalDateTime movieEndTime = LocalDateTime.parse("2025-08-22T14:30:00");
+        Schedule schedule2 = new Schedule(movie2, theater2, movieStartTime, movieEndTime);
+
         reservationService.reserve(user, schedule, 'A', 1);
 
         //when & then
-        Assertions.assertThatExceptionOfType(IllegalStateException.class)
-                .isThrownBy(() -> reservationService.reserve(user, schedule, 'A', 1))
-                .withMessageContaining("이미 예약된 좌석입니다.");
+        Assertions.assertThatExceptionOfType(IllegalArgumentException.class)
+                .isThrownBy(() -> reservationService.reserve(user, schedule2, 'A', 1))
+                .withMessageContaining("이미 예매한 영화와 겹치는 시간의 영화입니다.");
     }
 }
