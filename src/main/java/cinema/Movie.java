@@ -14,4 +14,8 @@ public class Movie {
         this.fee = fee;
     }
 
+    public Duration getRunningTime() {
+        return runningTime;
+    }
+
 }
