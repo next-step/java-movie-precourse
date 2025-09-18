@@ -7,15 +7,9 @@ import java.util.List;
 public class TicketManager {
 
     private final Cinema cinema;
-    private final SeatPricingPolicy pricing; // 추가
 
     public TicketManager(Cinema cinema) {
-        this(cinema, new RowRangeSeatPricingPolicy()); // 기본 정책
-    }
-
-    public TicketManager(Cinema cinema, SeatPricingPolicy pricing) {
         this.cinema = cinema;
-        this.pricing = pricing;
     }
 
     public Reservation reserveScreenings(List<Ticket> tickets, int point, PaymentMethod method) {
@@ -43,8 +37,8 @@ public class TicketManager {
             }
             screenings.add(screening);
 
-            // 좌석 등급 가격에 따라 기본 좌석 비용 변견
-            Money unit = pricing.priceFor(ticket.getSeat());
+            // 좌석 등급 가격에 따라 기본 좌석 비용 변경
+            Money unit = ticket.getSeat().getPrice();
 
             // 프로모션 적용
             Money afterMovieDay = applyDiscount(unit, screening, new MovieDayPolicy());
@@ -66,8 +60,10 @@ public class TicketManager {
     private boolean isOverlapped(Screening a, Screening b) {
         LocalDateTime aStart = a.getStartTime();
         LocalDateTime aEnd = aStart.plus(a.getMovie().getRunningTime());
+
         LocalDateTime bStart = b.getStartTime();
         LocalDateTime bEnd = bStart.plus(b.getMovie().getRunningTime());
+
         return aStart.isBefore(bEnd) && bStart.isBefore(aEnd);
     }
 

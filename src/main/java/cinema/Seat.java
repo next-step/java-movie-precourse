@@ -4,16 +4,22 @@ public class Seat {
 
     private final Character row;
     private final Integer col;
+    private final SeatGrade grade;
 
     public Seat(String seat) {
         validate(seat);
 
         this.row = seat.charAt(0);
         this.col = Integer.parseInt(seat.substring(1));
+        this.grade = SeatGrade.fromRow(row); // 여기서 좌석 등급 결정
     }
 
     public Character getRow() {
         return row;
+    }
+
+    public Money getPrice() {
+        return grade.price();
     }
 
     @Override
