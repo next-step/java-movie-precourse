@@ -76,9 +76,12 @@ class TicketManagerTest {
 
         Reservation reservation = manager.reserveScreenings(List.of(ticket), 3_000, PaymentMethod.CREDIT_CARD);
 
-        // 무비데이 10%(10,000 → 9,000) → 시간 2,000원(9,000 → 7,000)
-        // 포인트 3,000 차감(7,000 → 4,000) → 카드 5% 할인(4,000 → 3,800)
-        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(3_800);
+        // S석:  18,000
+        // 무비데이 10%: 18,000 -> 16,200
+        // 시간 2,000: 16,200 -> 14,200
+        // 포인트 3,000: 14,200 -> 11,200
+        // 카드 5%: 11,200 * 0.95 = 10,640
+        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(10_640);
     }
 
     @Test
@@ -98,14 +101,14 @@ class TicketManagerTest {
         Ticket t2 = new Ticket("B", LocalDateTime.of(2025, 9, 20, 12, 0), "B1");
 
         // 개별 금액:
-        // t1: 10,000 -> 9,000(10% 할인) -> 7,000(2,000원 할인)
-        // t2: 10,000 -> 9,000(10% 할인)
-        // 합계: 16,000
-        // 포인트 1,000 -> 15,000
-        // 결제(카드 5%) -> 14,250
+        // t1: 18,000 -> 16,200(10% 할인) -> 14,200(2,000원 할인)
+        // t2: 18,000 -> 16,200(10% 할인)
+        // 합계: 30,400
+        // 포인트 1,000 -> 29,400
+        // 결제(카드 5%) -> 27,930
         Reservation reservation = manager.reserveScreenings(List.of(t1, t2), 1_000, PaymentMethod.CREDIT_CARD);
 
-        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(14_250);
+        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(27_930);
     }
 
     @Test
@@ -119,15 +122,15 @@ class TicketManagerTest {
 
         TicketManager manager = new TicketManager(cinema);
 
-        Ticket t1 = new Ticket("A", LocalDateTime.of(2025, 9, 12, 7, 0), "A1"); // 시간할인 적용
-        Ticket t2 = new Ticket("B", LocalDateTime.of(2025, 9, 12, 12, 0), "B1"); // 할인 없음
+        Ticket t1 = new Ticket("A", LocalDateTime.of(2025, 9, 12, 7, 0), "A1");
+        Ticket t2 = new Ticket("B", LocalDateTime.of(2025, 9, 12, 12, 0), "B1");
 
-        // 개별 금액: 8,000 + 10,000 = 18,000
-        // 포인트 1,000 -> 17,000
-        // 결제(카드 5%) -> 16,150
+        // 개별 금액: 16,000 + 18,000 = 34,000
+        // 포인트 1,000 -> 33,000
+        // 결제(카드 5%) -> 31,350
         Reservation reservation = manager.reserveScreenings(List.of(t1, t2), 1_000, PaymentMethod.CREDIT_CARD);
 
-        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(16_150);
+        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(31_350);
     }
 
     @Test

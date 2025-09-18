@@ -12,6 +12,10 @@ public class Seat {
         this.col = Integer.parseInt(seat.substring(1));
     }
 
+    public Character getRow() {
+        return row;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
