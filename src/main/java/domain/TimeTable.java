@@ -14,11 +14,11 @@ class TimeTable {
     private ScreeningScheduler screeningScheduler;
 
     public TimeTable(LocalTime theaterOpenTime, LocalTime theaterCloseTime, LocalDate fromDate, LocalDate toDate) {
-        this.screeningScheduler = new ScreeningScheduler(theaterOpenTime, theaterCloseTime, fromDate, toDate);
         this.theaterOpenTime = theaterOpenTime;
         this.theaterCloseTime = theaterCloseTime;
         this.from = fromDate;
         this.to = toDate;
+        this.screeningScheduler = new ScreeningScheduler(theaterOpenTime, theaterCloseTime, from, to);
     }
 
     public void scheduleTimeTable(int breakTime, Movie... movies) {
