@@ -170,4 +170,25 @@ class TicketManagerTest {
                 () -> manager.reserveScreenings(List.of(t1, t2), 0, PaymentMethod.CASH));
     }
 
+    @Test
+    void B등급_좌석은_기본가격이_12000원_이다() {
+        Cinema cinema = new Cinema(
+                LocalDateTime.of(2025, 9, 18, 7, 0),
+                LocalDateTime.of(2025, 9, 18, 23, 0)
+        );
+        cinema.addMovie("영화", Duration.ofMinutes(120), new Money(10_000));
+
+        TicketManager manager = new TicketManager(cinema);
+
+        LocalDateTime start = LocalDateTime.of(2025, 9, 18, 11, 0);
+        Ticket t1 = new Ticket("영화", start, "I1");
+
+        Reservation reservation = manager.reserveScreenings(List.of(t1), 0, PaymentMethod.CASH);
+
+        // B등급 좌석 기본가격 12,000
+        // 현금 2% 할인 적용
+        // 최종 금액 = 12,000 * 0.98 = 11,760
+        assertThat(reservation.getFinalPay().getAmount()).isEqualTo(11_760);
+    }
+
 }
