@@ -16,7 +16,7 @@ class CinemaTest {
                 LocalDateTime.of(2025, 9, 18, 23, 0)
         );
 
-        boolean result = cinema.addMovie("영화", Duration.ofMinutes(150), new Money(15000));
+        boolean result = cinema.addMovie("영화", Duration.ofMinutes(150));
 
         assertThat(result).isTrue();
     }

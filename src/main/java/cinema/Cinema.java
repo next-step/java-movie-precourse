@@ -19,9 +19,9 @@ public class Cinema {
         this.screeningsByMovie = new HashMap<>();
     }
 
-    public boolean addMovie(String title, Duration runningTime, Money fee) {
+    public boolean addMovie(String title, Duration runningTime) {
         try {
-            Movie movie = new Movie(title, runningTime, fee);
+            Movie movie = new Movie(title, runningTime);
             List<Screening> screenings = generateScreenings(movie);
             screeningsByMovie.put(title, screenings);
             return true;

@@ -17,7 +17,7 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 18, 7, 0),
                 LocalDateTime.of(2025, 9, 18, 23, 0)
         );
-        cinema.addMovie("영화", Duration.ofMinutes(120), new Money(15_000));
+        cinema.addMovie("영화", Duration.ofMinutes(120));
 
         TicketManager manager = new TicketManager(cinema);
         LocalDateTime startTime = LocalDateTime.of(2025, 9, 18, 7, 0);
@@ -52,7 +52,7 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 18, 7, 0),
                 LocalDateTime.of(2025, 9, 18, 23, 0)
         );
-        cinema.addMovie("영화", Duration.ofMinutes(120), new Money(15_000));
+        cinema.addMovie("영화", Duration.ofMinutes(120));
 
         // 07:30은 자동 생성 회차에 없음
         Ticket wrongTime = new Ticket("영화", LocalDateTime.of(2025, 9, 18, 7, 30), "A1");
@@ -69,7 +69,7 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 10, 7, 0), // 무비데이(10일)
                 LocalDateTime.of(2025, 9, 10, 23, 0)
         );
-        assertTrue(cinema.addMovie("영화", Duration.ofMinutes(120), new Money(10_000)));
+        assertTrue(cinema.addMovie("영화", Duration.ofMinutes(120)));
         TicketManager manager = new TicketManager(cinema);
 
         Ticket ticket = new Ticket("영화", LocalDateTime.of(2025, 9, 10, 7, 0), "A1");
@@ -90,8 +90,8 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 20, 7, 0),
                 LocalDateTime.of(2025, 9, 20, 23, 0)
         );
-        cinema.addMovie("A", Duration.ofMinutes(120), new Money(10_000));
-        cinema.addMovie("B", Duration.ofMinutes(150), new Money(10_000));
+        cinema.addMovie("A", Duration.ofMinutes(120));
+        cinema.addMovie("B", Duration.ofMinutes(150));
 
         TicketManager manager = new TicketManager(cinema);
 
@@ -117,8 +117,8 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 12, 7, 0),
                 LocalDateTime.of(2025, 9, 12, 23, 0)
         );
-        cinema.addMovie("A", Duration.ofMinutes(120), new Money(10_000));
-        cinema.addMovie("B", Duration.ofMinutes(150), new Money(10_000));
+        cinema.addMovie("A", Duration.ofMinutes(120));
+        cinema.addMovie("B", Duration.ofMinutes(150));
 
         TicketManager manager = new TicketManager(cinema);
 
@@ -139,8 +139,8 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 18, 7, 0),
                 LocalDateTime.of(2025, 9, 18, 23, 0)
         );
-        cinema.addMovie("A", Duration.ofMinutes(150), new Money(10_000));
-        cinema.addMovie("B", Duration.ofMinutes(120), new Money(10_000));
+        cinema.addMovie("A", Duration.ofMinutes(150));
+        cinema.addMovie("B", Duration.ofMinutes(120));
 
         TicketManager manager = new TicketManager(cinema);
 
@@ -158,7 +158,7 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 18, 7, 0),
                 LocalDateTime.of(2025, 9, 18, 23, 0)
         );
-        cinema.addMovie("영화", Duration.ofMinutes(120), new Money(10_000));
+        cinema.addMovie("영화", Duration.ofMinutes(120));
 
         TicketManager manager = new TicketManager(cinema);
 
@@ -176,7 +176,7 @@ class TicketManagerTest {
                 LocalDateTime.of(2025, 9, 18, 7, 0),
                 LocalDateTime.of(2025, 9, 18, 23, 0)
         );
-        cinema.addMovie("영화", Duration.ofMinutes(120), new Money(10_000));
+        cinema.addMovie("영화", Duration.ofMinutes(120));
 
         TicketManager manager = new TicketManager(cinema);
 
