@@ -27,7 +27,7 @@ class ReservationServiceImplTest {
         AppConfig appConfig = new AppConfig();
         reservationService = appConfig.reservationService();
 
-        user = new User(1L, "keunho");
+        user = new User(1L, 0, "keunho");
 
         LocalDate startDay = LocalDate.parse("2025-08-22");
         LocalDate endDay = LocalDate.parse("2025-10-20");
