@@ -1,6 +1,7 @@
 package cinema;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -44,4 +45,30 @@ class TicketManagerTest {
         assertThat(try1).isTrue();
         assertThat(try2).isFalse();
     }
+
+    @Test
+    void 존재하지_않는_영화는_오류를_발생시킨다() {
+        Cinema cinema = new Cinema(
+                LocalDateTime.of(2025, 9, 18, 7, 0),
+                LocalDateTime.of(2025, 9, 18, 23, 0)
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                cinema.findScreeningByTitleAndStartTime("없는영화", LocalDateTime.of(2025, 9, 18, 9, 0))
+        );
+    }
+
+    @Test
+    void 상영시간이_맞지않는_티켓은_오류를_발생시킨다() {
+        Cinema cinema = new Cinema(
+                LocalDateTime.of(2025, 9, 18, 7, 0),
+                LocalDateTime.of(2025, 9, 18, 23, 0)
+        );
+        cinema.addMovie("영화", Duration.ofMinutes(120), new Money(15000));
+
+        assertThrows(IllegalArgumentException.class, () ->
+                cinema.findScreeningByTitleAndStartTime("영화", LocalDateTime.of(2025, 9, 18, 7, 30))
+        );
+    }
+
 }
