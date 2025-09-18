@@ -3,7 +3,7 @@ package domain;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-class ScreeningSlot {
+public class ScreeningSlot {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private Set<SeatPosition> bookedSeats;
