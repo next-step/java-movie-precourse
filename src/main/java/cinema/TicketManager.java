@@ -8,9 +8,13 @@ public class TicketManager {
         this.cinema = cinema;
     }
 
-    public void reserveScreening(Ticket ticket) {
-        Screening screening = cinema.findScreeningByTitleAndStartTime(ticket.getTitle(), ticket.getStartTime());
-        screening.reserve(ticket.getSeat());
+    public boolean reserveScreening(Ticket ticket) {
+        Screening screening = cinema.findScreeningByTitleAndStartTime(
+                ticket.getTitle(),
+                ticket.getStartTime()
+        );
+
+        return screening.reserve(ticket.getSeat());
     }
 
 }
