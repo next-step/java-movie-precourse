@@ -49,7 +49,7 @@ class ScreeningScheduler {
         while(true) {
             LocalDateTime end = cursor.plusMinutes(movies[nextMovie].getRunningTime());
             if (end.isAfter(dayClose)) break;
-            ScreeningSlot slot = new ScreeningSlot(cursor, end, new HashSet<>());
+            ScreeningSlot slot = new ScreeningSlot(movies[nextMovie].getId(), cursor, end, new HashSet<>());
             timeTable.get(movies[nextMovie].getId()).add(slot);
             cursor = end.plusMinutes(breakTime);
             nextMovie = (nextMovie + 1) % movies.length;

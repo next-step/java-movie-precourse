@@ -67,7 +67,7 @@ class TimeTableTest {
 
         int scheduledCounts = 0;
         for (ScreeningSlot slot: screeningSlots) {
-            if (slot.getStartTime().toLocalDate().isEqual(LocalDate.of(2025, 9, 19))) {
+            if (slot.startTime().toLocalDate().isEqual(LocalDate.of(2025, 9, 19))) {
                 scheduledCounts++;
             }
         }
@@ -79,7 +79,7 @@ class TimeTableTest {
     @DisplayName("상영 시작 시간은 상영관 운영 시작 시간보다 앞설 수 없다.")
     void movieStartTime_shouldBeOnOrAfterTheaterOpenTime() {
         List<ScreeningSlot> screeningSlots = timeTable.getScreeningList(1L);
-        LocalTime firstMovieStartTime = screeningSlots.getFirst().getStartTime().toLocalTime();
+        LocalTime firstMovieStartTime = screeningSlots.getFirst().startTime().toLocalTime();
 
         assertThat(firstMovieStartTime).isAfterOrEqualTo(timeTable.getTheaterOpenTime());
     }
@@ -88,7 +88,7 @@ class TimeTableTest {
     @DisplayName("상영 종료 시간은 상영관 운영 종료 시간보다 이후일 수 없다.")
     void movieEndTime_shouldBeOnOrBeforeTheaterCloseTime() {
         List<ScreeningSlot> screeningSlots = timeTable.getScreeningList(1L);
-        LocalTime lastMovieEndTime = screeningSlots.getLast().getEndTime().toLocalTime();
+        LocalTime lastMovieEndTime = screeningSlots.getLast().endTime().toLocalTime();
 
         assertThat(lastMovieEndTime).isBeforeOrEqualTo(timeTable.getTheaterCloseTime());
     }
