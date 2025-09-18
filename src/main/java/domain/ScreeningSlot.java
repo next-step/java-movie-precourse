@@ -1,14 +1,14 @@
 package domain;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Set;
 
 class ScreeningSlot {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
-    private List<String> reservedSeats;
+    private Set<SeatPosition> reservedSeats;
 
-    public ScreeningSlot(LocalDateTime startTime, LocalDateTime endTime, List<String> reservedSeats) {
+    public ScreeningSlot(LocalDateTime startTime, LocalDateTime endTime, Set<SeatPosition> reservedSeats) {
         this.startTime = startTime;
         this.endTime = endTime;
         this.reservedSeats = reservedSeats;
@@ -22,7 +22,7 @@ class ScreeningSlot {
         return endTime;
     }
 
-    public List<String> getReservedSeats() {
+    public Set<SeatPosition> getReservedSeats() {
         return reservedSeats;
     }
 }

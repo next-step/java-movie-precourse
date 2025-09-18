@@ -3,11 +3,7 @@ package domain;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 class ScreeningScheduler {
     private final LocalTime theaterOpenTime;
@@ -53,7 +49,7 @@ class ScreeningScheduler {
         while(true) {
             LocalDateTime end = cursor.plusMinutes(movies[nextMovie].getRunningTime());
             if (end.isAfter(dayClose)) break;
-            ScreeningSlot slot = new ScreeningSlot(cursor, end, new ArrayList<>());
+            ScreeningSlot slot = new ScreeningSlot(cursor, end, new HashSet<>());
             timeTable.get(movies[nextMovie].getId()).add(slot);
             cursor = end.plusMinutes(breakTime);
             nextMovie = (nextMovie + 1) % movies.length;
