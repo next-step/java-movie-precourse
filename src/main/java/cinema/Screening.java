@@ -24,4 +24,8 @@ public class Screening {
         return true;
     }
 
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
 }

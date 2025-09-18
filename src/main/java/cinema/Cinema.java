@@ -30,6 +30,18 @@ public class Cinema {
         }
     }
 
+    public Screening findScreeningByTitleAndStartTime(String title, LocalDateTime startTime) {
+        List<Screening> screenings = screeningsByMovie.get(title);
+        if (screenings == null) {
+            throw new IllegalArgumentException("[ERROR] 해당 영화가 존재하지 않습니다: " + title);
+        }
+
+        return screenings.stream()
+                .filter(screening -> screening.getStartTime().equals(startTime))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("[ERROR] 해당 영화에 해당 시간의 상영이 없습니다: " + startTime));
+    }
+
     // 운영시간 내에서 연속 회차 자동 생성
     private List<Screening> generateScreenings(Movie movie) {
         List<Screening> screenings = new ArrayList<>();
