@@ -11,4 +11,6 @@ public interface UserService {
     User findUser(Long userId);
 
     List<Reservation> getReservationList(Long userId);
+
+    boolean usePoint(User user, int point);
 }

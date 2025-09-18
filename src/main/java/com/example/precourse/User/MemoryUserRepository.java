@@ -24,4 +24,9 @@ public class MemoryUserRepository implements UserRepository{
     public List<Reservation> getReservationList(Long userId) {
         return userStore.get(userId).getReservationList();
     }
+
+    @Override
+    public int getUserPoint(Long userId) {
+        return userStore.get(userId).getPoint();
+    }
 }
