@@ -54,7 +54,7 @@ class TicketManagerTest {
         );
         cinema.addMovie("영화", Duration.ofMinutes(120), new Money(15_000));
 
-        // 07:30은 자동 생성 회차(07:00/09:00/11:00 ...)에 없음
+        // 07:30은 자동 생성 회차에 없음
         Ticket wrongTime = new Ticket("영화", LocalDateTime.of(2025, 9, 18, 7, 30), "A1");
         TicketManager manager = new TicketManager(cinema);
 
