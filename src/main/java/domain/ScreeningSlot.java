@@ -6,12 +6,12 @@ import java.util.Set;
 class ScreeningSlot {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
-    private Set<SeatPosition> reservedSeats;
+    private Set<SeatPosition> bookedSeats;
 
-    public ScreeningSlot(LocalDateTime startTime, LocalDateTime endTime, Set<SeatPosition> reservedSeats) {
+    public ScreeningSlot(LocalDateTime startTime, LocalDateTime endTime, Set<SeatPosition> bookedSeats) {
         this.startTime = startTime;
         this.endTime = endTime;
-        this.reservedSeats = reservedSeats;
+        this.bookedSeats = bookedSeats;
     }
 
     public LocalDateTime getStartTime() {
@@ -22,7 +22,7 @@ class ScreeningSlot {
         return endTime;
     }
 
-    public Set<SeatPosition> getReservedSeats() {
-        return reservedSeats;
+    public Set<SeatPosition> getBookedSeats() {
+        return bookedSeats;
     }
 }
