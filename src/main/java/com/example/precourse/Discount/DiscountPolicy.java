@@ -5,5 +5,5 @@ import com.example.precourse.User.User;
 
 public interface DiscountPolicy {
 
-    int dicountAmount(int price, Schedule schedule, User user, PaymentMethod method);
+    int discountAmount(int price, Schedule schedule, User user, PaymentMethod method);
 }

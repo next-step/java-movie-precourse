@@ -12,7 +12,7 @@ public class TimeDiscountPolicy implements DiscountPolicy{
     private final LocalTime discountStartTime = LocalTime.parse("20:00:00");
 
     @Override
-    public int dicountAmount(int price, Schedule schedule, User user, PaymentMethod method) {
+    public int discountAmount(int price, Schedule schedule, User user, PaymentMethod method) {
 
         LocalTime movieStartTime = schedule.getStartTime().toLocalTime();
 

@@ -9,7 +9,7 @@ public class MovieDayDiscountPolicy implements DiscountPolicy {
     private final int[] discountDays = {10, 20, 30};
 
     @Override
-    public int dicountAmount(int price, Schedule schedule, User user, PaymentMethod method) {
+    public int discountAmount(int price, Schedule schedule, User user, PaymentMethod method) {
 
         for (int day : discountDays) {
             if (day == schedule.getStartTime().getDayOfMonth()) {

@@ -41,7 +41,7 @@ class TimeDiscountPolicyTest {
         Schedule schedule = new Schedule(movie, theater, movieStartTime, movieEndTime);
 
         //when
-        int discountAmount = discountPolicy.dicountAmount(12000, schedule, user, PaymentMethod.CARD);
+        int discountAmount = discountPolicy.discountAmount(12000, schedule, user, PaymentMethod.CARD);
 
         //then
         assertThat(discountAmount).isEqualTo(2000);
@@ -60,7 +60,7 @@ class TimeDiscountPolicyTest {
         Schedule schedule = new Schedule(movie, theater, movieStartTime, movieEndTime);
 
         //when
-        int discountAmount = discountPolicy.dicountAmount(12000, schedule, user, PaymentMethod.CARD);
+        int discountAmount = discountPolicy.discountAmount(12000, schedule, user, PaymentMethod.CARD);
 
         //then
         assertThat(discountAmount).isEqualTo(0);
