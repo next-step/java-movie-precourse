@@ -32,7 +32,7 @@ class ScreeningScheduler {
         if (movies == null || movies.length == 0) return Collections.emptyMap();
         Map<Long, List<ScreeningSlot>> timeTable = new HashMap<>(movies.length);
         for (Movie movie : movies) {
-            timeTable.put(movie.id, new ArrayList<>());
+            timeTable.put(movie.getId(), new ArrayList<>());
         }
         int nextMovie = 0;
         for (LocalDate date = fromDate; !date.isAfter(toDate); date = date.plusDays(1)) {
@@ -51,10 +51,10 @@ class ScreeningScheduler {
     private void scheduleOnDay(Map<Long, List<ScreeningSlot>> timeTable, LocalDateTime dayOpen, LocalDateTime dayClose, Movie[] movies, int nextMovie, int breakTime) {
         LocalDateTime cursor = dayOpen;
         while(true) {
-            LocalDateTime end = cursor.plusMinutes(movies[nextMovie].runningTime);
+            LocalDateTime end = cursor.plusMinutes(movies[nextMovie].getRunningTime());
             if (end.isAfter(dayClose)) break;
             ScreeningSlot slot = new ScreeningSlot(cursor, end, new ArrayList<>());
-            timeTable.get(movies[nextMovie].id).add(slot);
+            timeTable.get(movies[nextMovie].getId()).add(slot);
             cursor = end.plusMinutes(breakTime);
             nextMovie = (nextMovie + 1) % movies.length;
         }

@@ -1,9 +1,9 @@
 package domain;
 
 public class Movie {
-    public long id;
-    public String title;
-    public int runningTime;
+    private long id;
+    private String title;
+    private int runningTime;
 
     public Movie(long id, String title, int runningTime) {
         if (title == null || title.isBlank()) throw new IllegalArgumentException("영화의 제목은 비어있을 수 없습니다.");
@@ -11,5 +11,17 @@ public class Movie {
         this.id = id;
         this.title = title;
         this.runningTime = runningTime;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getRunningTime() {
+        return runningTime;
     }
 }
