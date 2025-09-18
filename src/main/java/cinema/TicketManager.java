@@ -10,8 +10,7 @@ public class TicketManager {
 
     public boolean reserveScreening(Ticket ticket) {
         Screening screening = cinema.findScreeningByTitleAndStartTime(
-                ticket.getTitle(),
-                ticket.getStartTime()
+                ticket.getTitle(), ticket.getStartTime()
         );
 
         return screening.reserve(ticket.getSeat());

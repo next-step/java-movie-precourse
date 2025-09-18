@@ -1,6 +1,7 @@
 package cinema;
 
 public enum MovieDay {
+
     TEN(10),
     TWENTY(20),
     THIRTY(30);

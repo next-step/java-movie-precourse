@@ -28,4 +28,8 @@ public class Screening {
         return startTime;
     }
 
+    public Movie getMovie() {
+        return movie;
+    }
+
 }
