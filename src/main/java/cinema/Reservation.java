@@ -3,6 +3,7 @@ package cinema;
 import java.util.List;
 
 public class Reservation {
+
     private final List<Ticket> tickets;
     private final List<Screening> screenings;
     private final Money finalPay;
