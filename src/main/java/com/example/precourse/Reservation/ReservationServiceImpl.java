@@ -1,5 +1,6 @@
 package com.example.precourse.Reservation;
 
+import com.example.precourse.Discount.PaymentMethod;
 import com.example.precourse.Schedule.Schedule;
 import com.example.precourse.Seat.Seat;
 import com.example.precourse.User.User;
@@ -8,11 +9,14 @@ import java.util.List;
 
 public class ReservationServiceImpl implements ReservationService{
 
-    @Override
-    public void reserve(User user, Schedule schedule, char row, int col) {
-        int rowIdx = row - 'A';
-        int colIdx = col - 1;
+    private final PricingService pricingService;
 
+    public ReservationServiceImpl(PricingService pricingService) {
+        this.pricingService = pricingService;
+    }
+
+    @Override
+    public void reserve(User user, Schedule schedule, char row, int col, PaymentMethod method, int usePoints) {
         List<Reservation> reservations = user.getReservationList();
 
         for (Reservation r : reservations) {
@@ -21,13 +25,13 @@ public class ReservationServiceImpl implements ReservationService{
             }
         }
 
-        Seat[][] seats = schedule.getSeats();
-        Seat seat = seats[rowIdx][colIdx];
-
+        Seat seat = schedule.getSeats()[row - 'A'][col - 1];
         if (seat.isReserved()) throw new IllegalStateException("이미 예약된 좌석입니다.");
 
+        int finalPrice = pricingService.calculateFinalPrice(user, schedule, seat, method, usePoints);
+
         seat.setReserved(true);
-        Reservation reservation = new Reservation(user, schedule, seat);
+        Reservation reservation = new Reservation(user, schedule, seat, finalPrice);
         user.addReservation(reservation);
     }
 

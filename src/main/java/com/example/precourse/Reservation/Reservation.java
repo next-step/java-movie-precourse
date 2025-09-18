@@ -9,11 +9,13 @@ public class Reservation {
     private User user;
     private Schedule schedule;
     private Seat seat;
+    private int finalPrice;
 
-    public Reservation(User user, Schedule schedule, Seat seat) {
+    public Reservation(User user, Schedule schedule, Seat seat, int finalPrice) {
         this.user = user;
         this.schedule = schedule;
         this.seat = seat;
+        this.finalPrice = finalPrice;
     }
 
     public User getUser() {
@@ -38,5 +40,13 @@ public class Reservation {
 
     public void setSeat(Seat seat) {
         this.seat = seat;
+    }
+
+    public int getFinalPrice() {
+        return finalPrice;
+    }
+
+    public void setFinalPrice(int finalPrice) {
+        this.finalPrice = finalPrice;
     }
 }

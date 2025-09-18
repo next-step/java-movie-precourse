@@ -26,9 +26,4 @@ public class UserServiceImpl implements UserService{
     public List<Reservation> getReservationList(Long userId) {
         return userRepository.getReservationList(userId);
     }
-
-    @Override
-    public boolean usePoint(User user, int point) {
-        return point <= userRepository.getUserPoint(user.getUserId());
-    }
 }
