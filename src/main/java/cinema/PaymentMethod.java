@@ -11,4 +11,8 @@ public enum PaymentMethod {
         this.rate = rate;
     }
 
+    public double rate() {
+        return this.rate;
+    }
+
 }

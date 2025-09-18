@@ -7,5 +7,21 @@ public class Money {
     public Money(Integer amount) {
         this.amount = amount;
     }
-    
+
+    public Money apply(double rate) {
+        return new Money((int) (this.amount * (1.0 - rate)));
+    }
+
+    public Money apply(int amount) {
+        return new Money(this.amount - amount);
+    }
+
+    public Money apply(PaymentMethod method) {
+        return new Money((int) (this.amount * (1.0 - method.rate())));
+    }
+
+    public Integer getAmount() {
+        return amount;
+    }
+
 }

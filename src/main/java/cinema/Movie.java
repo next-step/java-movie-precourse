@@ -18,4 +18,8 @@ public class Movie {
         return runningTime;
     }
 
+    public Money getFee() {
+        return fee;
+    }
+
 }
