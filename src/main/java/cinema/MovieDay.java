@@ -12,10 +12,6 @@ public enum MovieDay {
         this.dayOfMonth = dayOfMonth;
     }
 
-    public int getDayOfMonth() {
-        return dayOfMonth;
-    }
-
     public static boolean isMovieDay(int day) {
         for (MovieDay movieDay : values()) {
             if (movieDay.dayOfMonth == day) {

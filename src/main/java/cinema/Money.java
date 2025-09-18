@@ -20,6 +20,10 @@ public class Money {
         return new Money((int) (this.amount * (1.0 - method.rate())));
     }
 
+    public Money plus(Money other) {
+        return new Money(this.amount + other.amount);
+    }
+
     public Integer getAmount() {
         return amount;
     }

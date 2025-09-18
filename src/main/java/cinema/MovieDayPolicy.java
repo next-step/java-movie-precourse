@@ -6,7 +6,12 @@ public class MovieDayPolicy implements DiscountPolicy {
 
     @Override
     public Money apply(Money base, Screening screening) {
-        return base.apply(DISCOUNT_RATE);
+        int day = screening.getStartTime().getDayOfMonth();
+
+        if (MovieDay.isMovieDay(day)) {
+            return base.apply(DISCOUNT_RATE);
+        }
+        return base;
     }
 
 }
