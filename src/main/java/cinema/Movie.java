@@ -1,5 +1,7 @@
 package cinema;
 
+import java.time.Duration;
+
 public class Movie {
 
     private final String title;
