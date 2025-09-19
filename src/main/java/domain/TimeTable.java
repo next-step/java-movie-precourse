@@ -30,6 +30,16 @@ class TimeTable {
         return timeTable.get(movieId);
     }
 
+    public void updateBookedSeat(Long movieId, ScreeningSlot screeningSlot, Seat seat) {
+        List<ScreeningSlot> screeningSlots = timeTable.get(movieId);
+        for (int i = 0; i < screeningSlots.size(); i++) {
+            if (screeningSlots.get(i).equals(screeningSlot)) {
+                screeningSlots.set(i, screeningSlot.updateBookedSeat(seat)); // record는 불변 → 새 객체로 교체
+                break;
+            }
+        }
+    }
+
     public LocalTime getTheaterOpenTime() {
         return theaterOpenTime;
     }

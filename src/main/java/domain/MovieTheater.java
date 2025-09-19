@@ -36,4 +36,8 @@ public class MovieTheater {
     public List<ScreeningSlot> getScreeningList(Long movieId) {
         return timeTable.getScreeningList(movieId);
     }
+
+    public void updateBookedSeat(Long movieId, ScreeningSlot screeningSlot, Seat seat) {
+        timeTable.updateBookedSeat(movieId, screeningSlot, seat);
+    }
 }

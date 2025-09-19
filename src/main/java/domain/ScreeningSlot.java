@@ -8,4 +8,9 @@ public record ScreeningSlot(
     LocalDateTime startTime,
     LocalDateTime endTime,
     Set<SeatPosition> bookedSeats
-) { }
+) {
+    public ScreeningSlot updateBookedSeat(Seat seat) {
+        bookedSeats.add(seat.position());
+        return new ScreeningSlot(movieId, startTime, endTime, bookedSeats);
+    }
+}
