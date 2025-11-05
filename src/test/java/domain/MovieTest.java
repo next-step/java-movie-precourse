@@ -19,15 +19,16 @@ class MovieTest {
         int runtimeMinutes = 155;
         LocalDate startDate = LocalDate.of(2025, 8, 22);
         LocalDate endDate = LocalDate.of(2025, 9, 30);
+        ScreeningPeriod screeningPeriod = new ScreeningPeriod(startDate, endDate);
 
         // when
-        Movie movie = new Movie(title, runtimeMinutes, startDate, endDate);
+        Movie movie = new Movie(title, runtimeMinutes, screeningPeriod);
 
         // then
         assertThat(movie.title()).isEqualTo("극장판 귀멸의 칼날: 무한성편");
         assertThat(movie.runtimeMinutes()).isEqualTo(155);
-        assertThat(movie.startDate()).isEqualTo(startDate);
-        assertThat(movie.endDate()).isEqualTo(endDate);
+        assertThat(movie.screeningPeriod().startDate()).isEqualTo(startDate);
+        assertThat(movie.screeningPeriod().endDate()).isEqualTo(endDate);
     }
 
     @Test
@@ -38,35 +39,20 @@ class MovieTest {
         int invalidRuntime = 0;
         LocalDate startDate = LocalDate.of(2025, 8, 22);
         LocalDate endDate = LocalDate.of(2025, 9, 30);
+        ScreeningPeriod screeningPeriod = new ScreeningPeriod(startDate, endDate);
 
         // when & then
-        assertThatThrownBy(() -> new Movie(title, invalidRuntime, startDate, endDate))
+        assertThatThrownBy(() -> new Movie(title, invalidRuntime, screeningPeriod))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("상영 길이");
-    }
-
-    @Test
-    @DisplayName("상영 종료일은 시작일보다 이후여야 한다")
-    void 상영_종료일은_시작일보다_이후여야_한다() {
-        // given
-        String title = "극장판 귀멸의 칼날: 무한성편";
-        int runtimeMinutes = 155;
-        LocalDate startDate = LocalDate.of(2025, 9, 30);
-        LocalDate endDate = LocalDate.of(2025, 8, 22);  // 시작일보다 이전
-
-        // when & then
-        assertThatThrownBy(() -> new Movie(title, runtimeMinutes, startDate, endDate))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("상영 기간");
     }
 
     @Test
     @DisplayName("특정 날짜가 상영 기간에 포함되는지 확인할 수 있다")
     void 특정_날짜가_상영_기간에_포함되는지_확인할_수_있다() {
         // given
-        Movie movie = new Movie("극장판 귀멸의 칼날: 무한성편", 155,
-                LocalDate.of(2025, 8, 22),
-                LocalDate.of(2025, 9, 30));
+        ScreeningPeriod screeningPeriod = new ScreeningPeriod(LocalDate.of(2025, 8, 22), LocalDate.of(2025, 9, 30));
+        Movie movie = new Movie("극장판 귀멸의 칼날: 무한성편", 155, screeningPeriod);
 
         // when & then
         assertThat(movie.isScreeningOn(LocalDate.of(2025, 9, 1))).isTrue();
