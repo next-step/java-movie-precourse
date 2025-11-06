@@ -16,17 +16,17 @@ class MovieTest {
     void 영화는_제목과_상영_길이와_상영_기간을_가진다() {
         // given
         String title = "극장판 귀멸의 칼날: 무한성편";
-        int runtimeMinutes = 155;
+        int runtime = 155;
         LocalDate startDate = LocalDate.of(2025, 8, 22);
         LocalDate endDate = LocalDate.of(2025, 9, 30);
         ScreeningPeriod screeningPeriod = new ScreeningPeriod(startDate, endDate);
 
         // when
-        Movie movie = new Movie(title, runtimeMinutes, screeningPeriod);
+        Movie movie = new Movie(title, new Minute(runtime), screeningPeriod);
 
         // then
         assertThat(movie.title()).isEqualTo("극장판 귀멸의 칼날: 무한성편");
-        assertThat(movie.runtimeMinutes()).isEqualTo(155);
+        assertThat(movie.runtime().value()).isEqualTo(155);
         assertThat(movie.screeningPeriod().startDate()).isEqualTo(startDate);
         assertThat(movie.screeningPeriod().endDate()).isEqualTo(endDate);
     }
@@ -42,7 +42,7 @@ class MovieTest {
         ScreeningPeriod screeningPeriod = new ScreeningPeriod(startDate, endDate);
 
         // when & then
-        assertThatThrownBy(() -> new Movie(title, invalidRuntime, screeningPeriod))
+        assertThatThrownBy(() -> new Movie(title, new Minute(invalidRuntime), screeningPeriod))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("상영 길이");
     }
@@ -52,7 +52,7 @@ class MovieTest {
     void 특정_날짜가_상영_기간에_포함되는지_확인할_수_있다() {
         // given
         ScreeningPeriod screeningPeriod = new ScreeningPeriod(LocalDate.of(2025, 8, 22), LocalDate.of(2025, 9, 30));
-        Movie movie = new Movie("극장판 귀멸의 칼날: 무한성편", 155, screeningPeriod);
+        Movie movie = new Movie("극장판 귀멸의 칼날: 무한성편", new Minute(155), screeningPeriod);
 
         // when & then
         assertThat(movie.isScreeningOn(LocalDate.of(2025, 9, 1))).isTrue();
