@@ -1,6 +1,8 @@
 package domain;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public record ScreeningPeriod(LocalDate startDate, LocalDate endDate) {
 
@@ -18,6 +20,12 @@ public record ScreeningPeriod(LocalDate startDate, LocalDate endDate) {
                             startDate, endDate)
             );
         }
+    }
+
+    public List<LocalDate> dates() {
+        // startDate부터 endDate까지의 모든 날짜 리스트 반환
+        return startDate.datesUntil(endDate.plusDays(1))
+                .collect(Collectors.toList());
     }
 
     public boolean contains(LocalDate date) {
